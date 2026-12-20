@@ -1,0 +1,6 @@
+# Optional extras. Nothing here is needed for the tests.
+anthropic>=2.20           # LLM extraction of profile facts from free text (SCHEME_FINDER_USE_LLM=1)
+chromadb>=0.5            # SCHEME_FINDER_RETRIEVER=chroma
+psycopg[binary]>=3.1     # SCHEME_FINDER_RETRIEVER=pgvector
+pgvector>=0.3
+sentence-transformers>=3.0

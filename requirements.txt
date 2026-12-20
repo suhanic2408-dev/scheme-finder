@@ -1,0 +1,5 @@
+# Core: enough to run the app, the MCP server and all tests
+langgraph>=1.0
+mcp>=2.3,<3
+pytest>=8
+streamlit>=1.40     # the web page (app.py)

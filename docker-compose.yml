@@ -1,0 +1,11 @@
+# Only needed for the optional pgvector search backend.
+# Start:  docker compose up -d     Stop:  docker compose down
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: schemes
+    ports:
+      - "5432:5432"

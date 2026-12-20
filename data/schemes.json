@@ -1,0 +1,162 @@
+{
+  "_meta": {
+    "description": "Eligibility rules for Indian central government schemes. Each condition is checked in plain Python by scheme_finder/rules.py.",
+    "verified_on": "2026-12-20",
+    "disclaimer": "Simplified from official pages for a demo. Always confirm on the official portal before applying."
+  },
+  "schemes": [
+    {
+      "id": "pm_kisan",
+      "name": {"en": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)", "hi": "पीएम-किसान (प्रधानमंत्री किसान सम्मान निधि)"},
+      "benefit": {"en": "Rs 6,000 a year in three instalments of Rs 2,000, paid to the bank account.", "hi": "हर साल 6,000 रुपये, 2,000 रुपये की तीन किस्तों में, सीधे बैंक खाते में।"},
+      "description": "Income support for landholding farmer families. Money for farmers who own cultivable farm land, agriculture, kisan, crop, khet.",
+      "conditions": [
+        {"field": "occupation", "op": "eq", "value": "farmer", "label": {"en": "Works as a farmer", "hi": "किसान हैं"}},
+        {"field": "owns_farmland", "op": "is_true", "label": {"en": "Family owns cultivable land in its name", "hi": "परिवार के नाम पर खेती की जमीन है"}},
+        {"field": "is_income_tax_payer", "op": "is_false", "label": {"en": "No family member paid income tax last year", "hi": "पिछले साल परिवार में किसी ने आयकर नहीं भरा"}},
+        {"field": "is_govt_employee", "op": "is_false", "label": {"en": "No serving or retired government employee in the family (Group D excepted)", "hi": "परिवार में कोई सरकारी कर्मचारी या सेवानिवृत्त नहीं (ग्रुप डी को छूट)"}}
+      ],
+      "manual_checks": {"en": ["Land must be in state land records as on 01.02.2019.", "Not eligible if a family member is a doctor, engineer, lawyer, CA or architect, or gets a pension of Rs 10,000 or more a month."], "hi": ["जमीन 01.02.2019 तक राज्य के भूमि रिकॉर्ड में होनी चाहिए।", "परिवार में डॉक्टर, इंजीनियर, वकील, सीए या आर्किटेक्ट हो, या 10,000 रुपये या अधिक पेंशन हो, तो पात्र नहीं।"]},
+      "documents": ["Aadhaar card", "Land ownership records (khatauni / land record)", "Bank account linked with Aadhaar"],
+      "link": "https://pmkisan.gov.in/",
+      "source": "https://fw.pmkisan.gov.in/Documents/FAQPMKISAN.pdf"
+    },
+    {
+      "id": "pm_ujjwala",
+      "name": {"en": "PM Ujjwala Yojana 2.0 (free LPG connection)", "hi": "प्रधानमंत्री उज्ज्वला योजना 2.0 (मुफ्त एलपीजी कनेक्शन)"},
+      "benefit": {"en": "Deposit-free LPG connection for women from poor households.", "hi": "गरीब परिवार की महिलाओं को बिना जमानत राशि के एलपीजी कनेक्शन।"},
+      "description": "Free cooking gas LPG connection for adult women of poor households who cook with wood or coal. Gas cylinder, chulha, rasoi.",
+      "conditions": [
+        {"field": "gender", "op": "eq", "value": "female", "label": {"en": "Applicant is a woman", "hi": "आवेदक महिला हैं"}},
+        {"field": "age", "op": "gte", "value": 18, "label": {"en": "Age 18 or above", "hi": "आयु 18 वर्ष या अधिक"}},
+        {"field": "poor_household", "op": "is_true", "label": {"en": "Household is poor (BPL / priority ration card / deprivation declaration)", "hi": "परिवार गरीब है (बीपीएल / राशन कार्ड / वंचना घोषणा)"}},
+        {"field": "has_lpg_connection", "op": "is_false", "label": {"en": "No LPG connection already in the household", "hi": "परिवार में पहले से एलपीजी कनेक्शन नहीं है"}}
+      ],
+      "manual_checks": {"en": [], "hi": []},
+      "documents": ["Aadhaar of applicant", "Ration card (or self-declaration for migrants)", "Aadhaar of adult family members", "Bank passbook or cancelled cheque", "Deprivation declaration"],
+      "link": "https://pmuy.gov.in/ujjwala2.html",
+      "source": "https://pmuy.gov.in/ujjwala2.html"
+    },
+    {
+      "id": "atal_pension",
+      "name": {"en": "Atal Pension Yojana (APY)", "hi": "अटल पेंशन योजना"},
+      "benefit": {"en": "Guaranteed pension of Rs 1,000 to Rs 5,000 a month after age 60.", "hi": "60 वर्ष के बाद 1,000 से 5,000 रुपये मासिक गारंटीड पेंशन।"},
+      "description": "Pension scheme for young citizens who do not pay income tax. Retirement, old age pension, budhapa, savings.",
+      "conditions": [
+        {"field": "age", "op": "between", "value": [18, 40], "label": {"en": "Age between 18 and 40", "hi": "आयु 18 से 40 वर्ष"}},
+        {"field": "has_bank_account", "op": "is_true", "label": {"en": "Has a bank or post office savings account", "hi": "बैंक या डाकघर में बचत खाता है"}},
+        {"field": "is_income_tax_payer", "op": "is_false", "label": {"en": "Is not and has not been an income tax payer (rule from 1 Oct 2022)", "hi": "आयकरदाता नहीं हैं (1 अक्टूबर 2022 से नियम)"}}
+      ],
+      "manual_checks": {"en": [], "hi": []},
+      "documents": ["Savings bank account", "Aadhaar (for e-KYC)", "Mobile number"],
+      "link": "https://enps.nsdl.com/eNPS/NationalPensionSystem.html",
+      "source": "https://myscheme.gov.in/schemes/apy"
+    },
+    {
+      "id": "pm_sym",
+      "name": {"en": "PM Shram Yogi Maan-dhan (PM-SYM)", "hi": "प्रधानमंत्री श्रम योगी मान-धन"},
+      "benefit": {"en": "Rs 3,000 a month pension after 60; government matches your monthly contribution.", "hi": "60 वर्ष के बाद 3,000 रुपये मासिक पेंशन; सरकार बराबर योगदान देती है।"},
+      "description": "Pension for unorganised workers like street vendors, construction workers, domestic workers, rickshaw pullers, labourers, mazdoor.",
+      "conditions": [
+        {"field": "age", "op": "between", "value": [18, 40], "label": {"en": "Age between 18 and 40", "hi": "आयु 18 से 40 वर्ष"}},
+        {"field": "occupation", "op": "eq", "value": "unorganised_worker", "label": {"en": "Works in the unorganised sector", "hi": "असंगठित क्षेत्र में काम करते हैं"}},
+        {"field": "monthly_income", "op": "lte", "value": 15000, "label": {"en": "Own monthly income Rs 15,000 or less", "hi": "अपनी मासिक आय 15,000 रुपये या कम"}},
+        {"field": "has_epf_nps_esic", "op": "is_false", "label": {"en": "Not covered by EPF, ESIC or NPS", "hi": "ईपीएफ, ईएसआईसी या एनपीएस में नहीं हैं"}},
+        {"field": "is_income_tax_payer", "op": "is_false", "label": {"en": "Not an income tax payer", "hi": "आयकरदाता नहीं हैं"}}
+      ],
+      "manual_checks": {"en": [], "hi": []},
+      "documents": ["Aadhaar card", "Savings bank account (for auto-debit)"],
+      "link": "https://maandhan.in/",
+      "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2108082"
+    },
+    {
+      "id": "ayushman_senior",
+      "name": {"en": "Ayushman Bharat PM-JAY for senior citizens 70+ (Ayushman Vay Vandana)", "hi": "आयुष्मान भारत पीएम-जेएवाई, 70+ वरिष्ठ नागरिक (आयुष्मान वय वंदना)"},
+      "benefit": {"en": "Free hospital treatment up to Rs 5 lakh a year per family, with no income limit.", "hi": "हर साल प्रति परिवार 5 लाख रुपये तक मुफ्त अस्पताल इलाज, कोई आय सीमा नहीं।"},
+      "description": "Free health insurance and hospital treatment for elderly people aged 70 and above. Medical, health card, bimar, ilaj.",
+      "conditions": [
+        {"field": "age", "op": "gte", "value": 70, "label": {"en": "Age 70 or above (as per Aadhaar)", "hi": "आयु 70 वर्ष या अधिक (आधार के अनुसार)"}}
+      ],
+      "manual_checks": {"en": ["If already in another government health scheme (like CGHS), you must choose one."], "hi": ["अगर पहले से किसी सरकारी स्वास्थ्य योजना (जैसे सीजीएचएस) में हैं, तो एक चुननी होगी।"]},
+      "documents": ["Aadhaar card (e-KYC)"],
+      "link": "https://beneficiary.nha.gov.in/",
+      "source": "https://www.nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf"
+    },
+    {
+      "id": "pmay_urban",
+      "name": {"en": "PM Awas Yojana - Urban 2.0", "hi": "प्रधानमंत्री आवास योजना - शहरी 2.0"},
+      "benefit": {"en": "Central help to build, buy or rent a pucca house in a town or city.", "hi": "शहर में पक्का घर बनाने, खरीदने या किराये के लिए केंद्र सरकार की मदद।"},
+      "description": "Housing scheme for urban families without a pucca house. Home loan subsidy, own house, ghar, makaan, flat.",
+      "conditions": [
+        {"field": "area", "op": "eq", "value": "urban", "label": {"en": "Lives in an urban area", "hi": "शहरी क्षेत्र में रहते हैं"}},
+        {"field": "annual_family_income", "op": "lte", "value": 900000, "label": {"en": "Family income up to Rs 9 lakh a year (EWS up to 3L, LIG 3-6L, MIG 6-9L)", "hi": "परिवार की सालाना आय 9 लाख रुपये तक (ईडब्ल्यूएस 3 लाख, एलआईजी 3-6 लाख, एमआईजी 6-9 लाख)"}},
+        {"field": "owns_pucca_house", "op": "is_false", "label": {"en": "No family member owns a pucca house anywhere in India", "hi": "परिवार में किसी के पास भारत में कहीं पक्का घर नहीं है"}}
+      ],
+      "manual_checks": {"en": ["Not eligible if the family got any government housing benefit in the last 20 years."], "hi": ["पिछले 20 साल में किसी सरकारी आवास योजना का लाभ लिया हो तो पात्र नहीं।"]},
+      "documents": ["Aadhaar / PAN / voter ID", "Address proof", "Income certificate", "Bank account details", "Affidavit of not owning a pucca house (for construction support)"],
+      "link": "https://pmaymis.gov.in/PMAYMIS2_2024/PMAY_SURVEY/EligiblityCheck.aspx",
+      "source": "https://pmaymis.gov.in/PMAYMIS2_2024/faq.html"
+    },
+    {
+      "id": "sukanya_samriddhi",
+      "name": {"en": "Sukanya Samriddhi Yojana (SSY)", "hi": "सुकन्या समृद्धि योजना"},
+      "benefit": {"en": "High-interest, tax-free savings account for a daughter's education and marriage.", "hi": "बेटी की पढ़ाई और शादी के लिए ऊँचे ब्याज वाला कर-मुक्त बचत खाता।"},
+      "description": "Savings account for a girl child below 10 years, opened by parent or guardian. Daughter, beti, education savings.",
+      "conditions": [
+        {"field": "has_girl_child_under_10", "op": "is_true", "label": {"en": "Parent or guardian of a girl child under 10", "hi": "10 वर्ष से कम उम्र की बेटी के माता-पिता या अभिभावक"}}
+      ],
+      "manual_checks": {"en": ["One account per girl; a family can open for up to two girls."], "hi": ["हर बेटी का एक खाता; एक परिवार दो बेटियों तक के खाते खोल सकता है।"]},
+      "documents": ["Girl child's birth certificate", "Parent/guardian ID and address proof (Aadhaar, PAN)"],
+      "link": "https://www.indiapost.gov.in/",
+      "source": "https://www.hdfc.bank.in/sukanya-samriddhi-yojana-account/eligibility"
+    },
+    {
+      "id": "stand_up_india",
+      "name": {"en": "Stand-Up India", "hi": "स्टैंड-अप इंडिया"},
+      "benefit": {"en": "Bank loan of Rs 10 lakh to Rs 1 crore for a new (greenfield) business.", "hi": "नया व्यवसाय शुरू करने के लिए 10 लाख से 1 करोड़ रुपये तक बैंक ऋण।"},
+      "description": "Business loan for women and SC/ST entrepreneurs starting a new enterprise. Startup, udyam, self employment, dukaan.",
+      "conditions": [
+        {"field": "age", "op": "gte", "value": 18, "label": {"en": "Age 18 or above", "hi": "आयु 18 वर्ष या अधिक"}},
+        {"field": "wants_to_start_business", "op": "is_true", "label": {"en": "Starting a new business", "hi": "नया व्यवसाय शुरू कर रहे हैं"}},
+        {"any_of": [
+          {"field": "gender", "op": "eq", "value": "female"},
+          {"field": "category", "op": "in", "value": ["sc", "st"]}
+        ], "label": {"en": "Is a woman, or belongs to SC/ST", "hi": "महिला हैं, या एससी/एसटी वर्ग से हैं"}},
+        {"field": "is_loan_defaulter", "op": "is_false", "label": {"en": "Not a defaulter with any bank", "hi": "किसी बैंक के डिफॉल्टर नहीं हैं"}}
+      ],
+      "manual_checks": {"en": ["For a company, 51% stake must be with an SC/ST or woman entrepreneur."], "hi": ["कंपनी के लिए 51% हिस्सेदारी एससी/एसटी या महिला उद्यमी के पास होनी चाहिए।"]},
+      "documents": ["Identity and address proof", "Business address proof", "SC/ST certificate (if applicable)", "Project report and projected balance sheets", "Last income tax returns of promoters"],
+      "link": "https://www.standupmitra.in/",
+      "source": "https://myscheme.gov.in/schemes/sui"
+    },
+    {
+      "id": "jan_dhan",
+      "name": {"en": "PM Jan Dhan Yojana (PMJDY)", "hi": "प्रधानमंत्री जन धन योजना"},
+      "benefit": {"en": "Zero-balance bank account, RuPay card with Rs 2 lakh accident cover, overdraft up to Rs 10,000.", "hi": "शून्य बैलेंस खाता, 2 लाख रुपये दुर्घटना बीमा वाला रुपे कार्ड, 10,000 रुपये तक ओवरड्राफ्ट।"},
+      "description": "Free zero balance basic savings bank account for people who have no bank account. Khata, bank, ATM card.",
+      "conditions": [
+        {"field": "has_bank_account", "op": "is_false", "label": {"en": "Does not have any other bank account", "hi": "कोई और बैंक खाता नहीं है"}}
+      ],
+      "manual_checks": {"en": [], "hi": []},
+      "documents": ["Aadhaar card (or other officially valid document)", "Passport-size photo"],
+      "link": "https://www.pmjdy.gov.in/",
+      "source": "https://www.pmjdy.gov.in/scheme"
+    },
+    {
+      "id": "post_matric_sc",
+      "name": {"en": "Post Matric Scholarship for SC Students", "hi": "अनुसूचित जाति छात्रों के लिए पोस्ट मैट्रिक छात्रवृत्ति"},
+      "benefit": {"en": "Course fees and a maintenance allowance for studies after Class 10.", "hi": "कक्षा 10 के बाद की पढ़ाई के लिए फीस और भत्ता।"},
+      "description": "Scholarship for Scheduled Caste students studying in Class 11, 12, diploma, graduation or post graduation. Chhatravriti, college, education.",
+      "conditions": [
+        {"field": "category", "op": "eq", "value": "sc", "label": {"en": "Belongs to a Scheduled Caste", "hi": "अनुसूचित जाति से हैं"}},
+        {"field": "occupation", "op": "eq", "value": "student", "label": {"en": "Is a student", "hi": "छात्र हैं"}},
+        {"field": "passed_class_10", "op": "is_true", "label": {"en": "Has passed Class 10 (studying post-matric)", "hi": "कक्षा 10 पास है (पोस्ट-मैट्रिक पढ़ाई)"}},
+        {"field": "annual_family_income", "op": "lte", "value": 250000, "label": {"en": "Parents' income up to Rs 2.5 lakh a year", "hi": "माता-पिता की सालाना आय 2.5 लाख रुपये तक"}}
+      ],
+      "manual_checks": {"en": ["Apply through the National Scholarship Portal or your state's scholarship portal."], "hi": ["राष्ट्रीय छात्रवृत्ति पोर्टल या अपने राज्य के छात्रवृत्ति पोर्टल पर आवेदन करें।"]},
+      "documents": ["Caste certificate", "Income certificate", "Previous mark sheets", "Admission proof / fee receipt", "Aadhaar", "Bank passbook"],
+      "link": "https://scholarships.gov.in/",
+      "source": "https://socialwelfare.goa.gov.in/wp-content/uploads/2024/07/Guidelines-to-post-matric-scholaships-to-the-students-belonging-to-scheduled-castes-for-students-in-India-2020-2021-to-2025-26_0001.pdf"
+    }
+  ]
+}
